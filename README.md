@@ -7,7 +7,7 @@
 # Hi, I'm Nafees
 
 **Cloud Security & Security Operations | Aspiring Threat Hunter**
-Cybersecurity undergraduate (BSc Hons Cyber Security, University of Staffordshire – APIIT Colombo, graduating 2027).
+Cyber security undergraduate (BSc Hons Cyber Security, University of Staffordshire – APIIT Colombo, graduating 2027).
 
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?logo=kalilinux&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
@@ -21,7 +21,7 @@ Cybersecurity undergraduate (BSc Hons Cyber Security, University of Staffordshir
 - Scripting: Python and Bash
 
 ## Projects
-- [cyber-security-labs](https://github.com/nafeesnazzim/cybersecurity-labs): my isolated VirtualBox lab and a Python port scanner
+- [cyber-security-labs](https://github.com/nafeesnazzim/cyber-security-labs): learning notes and hands-on labs from my 38-week cloud security and threat hunting roadmap, plus VulnHub DC-series write-ups and packet-capture analysis
 - [candidflow-case-study](https://github.com/nafeesnazzim/candidflow-case-study): my role as Scrum Master on a secure recruitment tracker deployed on AWS
 
 ## Currently learning
