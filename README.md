@@ -13,19 +13,19 @@ Cyber security undergraduate (BSc Hons Cyber Security, University of Staffordshi
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonwebservices&logoColor=white)
 ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?logo=wireshark&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?logo=gnubash&logoColor=white)
 
 ## What I work on
 - AWS: IAM, Elastic Beanstalk, EC2 and RDS, configured for a live university project
-- Home lab: packet analysis (Wireshark), vulnerability scanning (Nmap, OpenVAS), Linux and Windows administration
-- Scripting: Python and Bash
+- Security labs: nine VulnHub machines (Nmap, Metasploit, sqlmap, Hydra), packet analysis in Wireshark, and cryptography in CyberChef
+- Detection: draft Sigma rules and MITRE ATT&CK mappings for the techniques in those labs
+- Scripting: a TCP port scanner in Python
 
 ## Projects
 - [cyber-security-labs](https://github.com/nafeesnazzim/cyber-security-labs): learning notes and hands-on labs from my 38-week cloud security and threat hunting roadmap, plus VulnHub DC-series write-ups and packet-capture analysis
 - [candidflow-case-study](https://github.com/nafeesnazzim/candidflow-case-study): my role as Scrum Master on a secure recruitment tracker deployed on AWS
 
 ## Currently learning
-Building towards cloud threat hunting — AWS security (IAM, CloudTrail), then detection with GuardDuty, Athena and MITRE ATT&CK Cloud
+I'm building towards cloud threat hunting. I'm working through security foundations and cryptography now, then AWS security (IAM, CloudTrail), then detection with GuardDuty, Athena and the MITRE ATT&CK cloud matrix.
 
 ### 🐍 Contribution activity
 
