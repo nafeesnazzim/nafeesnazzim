@@ -6,7 +6,7 @@
 
 # Hi, I'm Nafees
 
-**Cloud Security & Security Operations | Aspiring Threat Hunter**
+**Cloud Security & Security Operations | Aspiring Threat Hunter**<br>
 Cyber security undergraduate (BSc Hons Cyber Security, University of Staffordshire – APIIT Colombo, graduating 2027).
 
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?logo=kalilinux&logoColor=white)
