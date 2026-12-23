@@ -24,6 +24,9 @@ Cyber security undergraduate (BSc Hons Cyber Security, University of Staffordshi
 - [cyber-security-labs](https://github.com/nafeesnazzim/cyber-security-labs): learning notes and hands-on labs from my 38-week cloud security and threat hunting roadmap, plus VulnHub DC-series write-ups and packet-capture analysis
 - [candidflow-case-study](https://github.com/nafeesnazzim/candidflow-case-study): my role as Scrum Master on a secure recruitment tracker deployed on AWS
 
+## Certificates
+My [certificates page](https://nafeesnazzim.github.io/nafeesnazzim/certificates/) goes from the 2026 inter-university CTF finals back to Montessori, with cyber security and technology first.
+
 ## Currently learning
 I'm building towards cloud threat hunting. I'm working through security foundations and cryptography now, then AWS security (IAM, CloudTrail), then detection with GuardDuty, Athena and the MITRE ATT&CK cloud matrix.
 
