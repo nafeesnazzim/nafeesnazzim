@@ -6,7 +6,7 @@ Certificates I have earned, with cyber security and technology first. Within eac
 
 | Certificate | Issued by | Date | Result |
 | --- | --- | --- | --- |
-| [Inter-University CTF Finals, Lernaean Siege](images/2026-09-13-inter-university-ctf-finals.webp) | APIIT, in partnership with Legion Offensive Security | 13 September 2026 | Took part in the finals with team Daemons |
+| [Inter-University CTF Finals, Lernaean Siege](images/2026-09-13-inter-university-ctf-finals.webp) | APIIT and FCS, in partnership with Legion Offensive Security | 13 September 2026 | Took part in the finals with team Daemons |
 | [RoboFest 2018, annual robotics competition](images/2018-09-07-robofest.webp) | Faculty of Engineering, Sri Lanka Institute of Information Technology | 7 September 2018 | Team member, school category |
 | [Course on online violence](images/online-violence-course.webp) | Ministry of Education, Sri Lanka, on the e‑thaksalawa portal | Undated | Completed |
 
@@ -58,7 +58,7 @@ Certificates I have earned, with cyber security and technology first. Within eac
 
 | Certificate | Issued by | Date | Result |
 | --- | --- | --- | --- |
-| [Online Islam Exam, Fast Track Seminar Series](images/2021-01-23-online-islam-exam-top-ranker.webp) | A+ Path to Success, Arshad Mohamed | 23 January 2021 | Top ranker |
+| [Online Islam Exam, Fast Track Seminar Series](images/2021-01-23-online-islam-exam-top-ranker.webp) | A+ Maga (Path to Success), Arshad Mohamed | 23 January 2021 | Top ranker |
 | [Quirath, 50th Islamic Day](images/2020-03-13-islamic-day-quirath-1st.webp) | Wesley College | 13 March 2020 | 1st place |
 | [Quiz, 50th Islamic Day](images/2020-03-13-islamic-day-quiz-2nd.webp) | Wesley College | 13 March 2020 | 2nd place |
 | [Qaseeda, 49th Islamic Day](images/2019-02-08-islamic-day-qaseeda-1st.webp) | Wesley College | 8 February 2019 | 1st place |
