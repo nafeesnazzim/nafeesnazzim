@@ -7,6 +7,7 @@ Certificates I have earned, with cyber security and technology first. Within eac
 | Certificate | Issued by | Date | Result |
 | --- | --- | --- | --- |
 | [Inter-University CTF Finals, Lernaean Siege](images/2026-09-13-inter-university-ctf-finals.webp) | APIIT and FCS, in partnership with Legion Offensive Security | 13 September 2026 | Took part in the finals with team Daemons |
+| [Face Value – VoiceIt 2.0](images/2026-09-face-value-voiceit-2-0.webp) | Rotaract Club of APIIT | September 2026 | Took part and contributed |
 | [RoboFest 2018, annual robotics competition](images/2018-09-07-robofest.webp) | Faculty of Engineering, Sri Lanka Institute of Information Technology | 7 September 2018 | Team member, school category |
 | [Course on online violence](images/online-violence-course.webp) | Ministry of Education, Sri Lanka, on the e‑thaksalawa portal | Undated | Completed |
 
