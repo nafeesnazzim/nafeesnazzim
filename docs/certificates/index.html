@@ -16,7 +16,8 @@
 @property --tint{syntax:"<color>";inherits:true;initial-value:#8a6a45}
 :root{--bg:#07080b;--ink:#f3f4f6;--soft:#a5abb6;--line:#4b515c;--gold:#e0b65c;--silver:#c9ced6;--bronze:#d08f60;color-scheme:dark}
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+html{background:var(--bg);scrollbar-gutter:stable;scroll-behavior:smooth;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.45 Hanken,"Segoe UI",sans-serif;overflow-x:clip}
 [hidden]{display:none!important}h1,h2,p,ul{margin:0}ul{list-style:none;padding:0}a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -71,7 +72,7 @@ h1{font-size:1.0625rem;font-weight:650;letter-spacing:-.01em}
 section{padding-top:clamp(2.4rem,5vw,3.6rem);scroll-margin-top:0}
 section h3{margin:0;font-size:1.3rem;font-weight:650;letter-spacing:-.015em}
 .note{color:var(--soft)}
-@media (min-width:70rem){#cyber,#university{display:inline-block;vertical-align:top}#cyber{width:41.5rem;margin-right:4rem}#university{width:19.5rem}}
+@media (min-width:70rem){#cyber,#university{display:inline-block;vertical-align:top}#cyber{width:43.2rem;margin-right:3rem}#university{width:19.5rem}}
 section ul{--h:10.6rem;display:flex;flex-wrap:wrap;gap:2.1rem 1.4rem;margin-top:1.3rem}
 section ul::after{content:"";flex:9999 0 0}
 .cert{flex:var(--r) 0 calc(var(--r)*var(--h))}
@@ -86,9 +87,9 @@ footer{border-top:1px solid #ffffff1a;padding-block:2rem 3rem;color:var(--soft)}
 /* One certificate, as large as the screen allows */
 dialog{overscroll-behavior:contain;border:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;color:var(--ink);background:radial-gradient(60% 60% at 50% 40%,color-mix(in srgb,var(--tint) 30%,var(--bg)),var(--bg) 85%)}
 dialog::backdrop{background:#000}
-.view{outline:0;touch-action:pan-y pinch-zoom;min-height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1.2rem;padding:1.4rem clamp(1rem,3vw,2.5rem) 1.3rem}
-.big{display:grid;place-items:center;min-width:0}
-.big img{display:block;border-radius:2px;background:#d9d7d0;width:min(100%,calc((100dvh - 9.6rem)*var(--r)));height:auto;aspect-ratio:var(--r)}
+.view{outline:0;touch-action:pan-y pinch-zoom;height:100%;min-height:19rem;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1.2rem;padding:1.4rem clamp(1rem,3vw,2.5rem) 1.3rem}
+.big{display:grid;place-items:center;min-width:0;min-height:0;container-type:size}
+.big img{display:block;border-radius:2px;background:#d9d7d0;width:min(100cqw,calc(100cqh*var(--r)));height:auto;aspect-ratio:var(--r)}
 .cap{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap}
 .cap h2{font-size:1.25rem;font-weight:650;letter-spacing:-.015em;line-height:1.2}.cap p{color:var(--soft);margin-top:.15rem}
 .act{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -106,13 +107,13 @@ dialog::backdrop{background:#000}
  section ul::after{display:none}
  .cert,.cert a{display:grid;grid-template:subgrid/1fr;grid-row:span 2;row-gap:0}.cert img{align-self:end}.cert:hover img{box-shadow:none}
  .short li:nth-child(n+7){display:none}
- .view{grid-template-rows:auto auto;align-content:center;gap:1.3rem}
- .big img{width:min(100%,calc((100dvh - 15.5rem)*var(--r)))}
+ .view{gap:1rem;padding-top:1.1rem}
  .act{width:100%}.act button,.act a{flex:1 0 30%}.act .x{order:1}.act .copy,.act .full{order:2}
 }
 @media (max-height:40rem) and (min-width:44.01rem){.about{min-height:5.4rem}.chips{margin-top:.2rem;padding-bottom:.9rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.show,.about,.cert img{transition:none}}
-@media print{.show,.chips,.more{display:none}body{background:none;color:#000}}
+.show[hidden]+.all{border:0;padding-top:5.5rem}
+@media print{.show,.more,.links{display:none}html,body{background:none;color:#000}header{position:static}.txt span,.note,footer{color:#333!important}.short li:nth-child(n+7){display:block!important}}
 </style>
 </head>
 <body>
@@ -269,7 +270,7 @@ dialog::backdrop{background:#000}
 <p>Some certificates spell my name differently, such as Nafeez, Nazeem or Mohammed Tuwan Nafees.</p>
 <p>These are cleaned-up scans of the paper originals, which I keep. Where glare hid part of a printed border or logo, that part was restored.</p>
 </footer>
-<dialog aria-labelledby="ct"><div class="view" tabindex="-1" autofocus><div class="big"><img alt=""></div><div class="cap"><div><h2 id="ct"></h2><p></p></div><div class="act"><button class="prev">Previous</button><button class="next">Next</button><button class="copy">Copy link</button><a class="full" target="_blank" rel="noopener">Full size</a><button class="x">Close</button></div></div></div></dialog>
+<dialog aria-labelledby="ct"><div class="view" tabindex="-1" autofocus><div class="big"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div><div class="cap"><div><h2 id="ct"></h2><p></p></div><div class="act"><button class="prev">Previous</button><button class="next">Next</button><button class="copy">Copy link</button><a class="full" href="." target="_blank" rel="noopener">Full size</a><button class="x">Close</button></div></div></div></dialog>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia("(prefers-reduced-motion:reduce)"),small=matchMedia("(max-width:44rem)"),base=location.pathname+location.search;
@@ -288,16 +289,21 @@ const byDate=[...all].sort((p,q)=>q.key-p.key||p.n-q.n);
 const turn=d=>{const n=set.length;return n<3?d:mod(d+n/2,n)-n/2},now=()=>set[mod(Math.round(goal),set.length)];
 const show=$(".show"),stage=$(".stage"),about=$(".about"),name=$(".name"),line=$(".line"),won=$(".won"),ticks=$(".ticks"),year=$(".year"),range=$(".rule input"),chips=$(".chips");
 show.hidden=false;
+let later=0;const link=c=>location.origin+base+"#"+c.slug,address=c=>{clearTimeout(later);later=setTimeout(()=>{try{history.replaceState(null,"",link(c))}catch{}},250)};
 let set=[],pos=0,goal=0,open=1,on=-1,raf=0,last=0,size={w:0,h:0,narrow:false},held=null,rest=0;
 for(const c of all){const e=document.createElement("div");e.className="card";e.style.display="none";const i=new Image;i.alt="";i.draggable=false;i.decoding="async";e.append(i);c.card=e;c.img=i;stage.append(e);
  e.addEventListener("click",()=>{if(held?.moved)return;if(c===now())enlarge(c,c.img);else go(set.indexOf(c))})}
-function measure(){const w=stage.clientWidth,h=stage.clientHeight,phone=w<h*1.45;size={w,h,narrow:phone};const tall=size.h*(phone?.78:.92),wide=phone?size.w*.86:Math.min(size.w*.5,60*16);
+let fitted=0;
+function fit(){const now=[name,line,won].map(e=>e.textContent),wide=about.clientWidth;if(wide===fitted)return;fitted=wide;about.style.minHeight=0;let most=0;
+ for(const c of all){name.textContent=c.title;line.textContent=c.issuer+", "+c.date;won.textContent=c.place||c.result;most=Math.max(most,about.offsetHeight)}
+ [name,line,won].forEach((e,i)=>{e.textContent=now[i]});about.style.minHeight=most+"px"}
+function measure(){fit();const w=stage.clientWidth,h=stage.clientHeight,phone=w<h*1.45;size={w,h,narrow:phone};const tall=size.h*(phone?.78:.92),wide=phone?size.w*.86:Math.min(size.w*.5,60*16);
  for(const c of all){c.h=Math.min(tall*(c.ratio<1?1:.96),wide/c.ratio,phone?wide*1.06:1e4);c.w=c.h*c.ratio;c.card.style.width=c.w+"px";c.card.style.height=c.h+"px"}wake()}
 function place(){
  const len=set.length,f=Math.floor(pos),half=mix(set[mod(f,len)].w,set[mod(f+1,len)].w,soft(pos-f))/2,phone=size.narrow,floor=size.h*(phone?.87:.94),reach=len<3?9:Math.min(phone?4.5:7,len/2);
  const first=half+(phone?size.w*.1:size.h*.24),step=phone?size.w*.17:size.h*.42;
  set.forEach((c,i)=>{const d=turn(i-pos),a=Math.abs(d),e=c.card,st=e.style;
-  if(a>=reach){if(st.display!=="none")st.display="none";return}
+  if(a>=reach){if(st.display!=="none"){st.display="none";e.classList.remove("on")}return}
   if(st.display==="none")st.display="";if(!c.img.src)c.img.src=c.thumb;
   const near=soft(Math.min(a,1)),side=Math.sign(d)*(near*first+Math.max(a-1,0)*step)*open,back=mix(30,-210,near)-Math.max(a-1,0)*72;
   st.transform=`translate(-50%,${floor-c.h}px) translate3d(${side}px,0,${back}px) rotateY(${-Math.sign(d)*near*56}deg)`;
@@ -313,19 +319,19 @@ function tick(t){const dt=Math.min(.05,(t-last)/1000||.016);last=t;const ease=ca
  if(Math.abs(goal-pos)>.0008||open<1||held?.moved)raf=requestAnimationFrame(tick);else{pos=goal;place();raf=0;settle()}}
 function wake(){clearTimeout(rest);if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
 function settle(){clearTimeout(rest);rest=setTimeout(()=>{const c=now();if(!c||c.sharp)return;const i=new Image;i.src=c.full;i.decode().then(()=>{c.sharp=true;c.img.src=c.full}).catch(()=>{})},220)}
-function go(i,quiet){goal=set.length<3?clamp(i,0,set.length-1):Math.round(goal)+Math.round(turn(i-Math.round(goal)));const c=now();range.value=set.indexOf(c);range.setAttribute("aria-valuetext",c.title+", "+c.date);if(!quiet)history.replaceState(null,"",base+"#"+c.slug);wake()}
-function choose(list,button,start=0){
- for(const c of set)c.card.style.display="none";set=list;pos=goal=start;open=calm.matches?1:0;range.max=set.length-1;show.classList.toggle("one",set.length<2);
+function go(i,quiet){goal=set.length<3?clamp(i,0,set.length-1):Math.round(goal)+Math.round(turn(i-Math.round(goal)));const c=now();range.value=set.indexOf(c);range.setAttribute("aria-valuetext",c.title+", "+c.date);if(!quiet)address(c);wake()}
+function choose(list,button,start=0,quiet=false){
+ for(const c of set){c.card.style.display="none";c.card.classList.remove("on")}set=list;pos=goal=start;open=calm.matches?1:0;range.max=set.length-1;show.classList.toggle("one",set.length<2);
  ticks.replaceChildren(...set.map(c=>{const i=document.createElement("i");i.className=c.medal;return i}));
- for(const b of chips.children)b.setAttribute("aria-pressed",b===button);chips.scrollLeft=button.offsetLeft+button.offsetWidth/2-chips.clientWidth/2;go(start,true)}
+ for(const b of chips.children)b.setAttribute("aria-pressed",b===button);chips.scrollLeft=button.offsetLeft+button.offsetWidth/2-chips.clientWidth/2;go(start,quiet)}
 const chip=(label,list)=>{const b=document.createElement("button");b.textContent=label+" "+list.length;b.onclick=()=>choose(list,b);chips.append(b);return b};
 const every=chip("All",byDate);for(const s of $$("section"))chip(s.dataset.short,all.filter(c=>c.section===s));
 $(".back").onclick=()=>go(goal-1);$(".on-to").onclick=()=>go(goal+1);name.onclick=()=>enlarge(now(),now().img);
 range.oninput=()=>go(+range.value);range.onkeydown=e=>{if(e.key==="Enter")name.click()};
-stage.addEventListener("pointerdown",e=>{if(e.button)return;held={x:e.clientX,y:e.clientY,from:pos,t:e.timeStamp,px:e.clientX,v:0,id:e.pointerId}});
-addEventListener("pointermove",e=>{if(!held||e.pointerId!==held.id||held.done)return;const dx=e.clientX-held.x;if(!held.moved){if(Math.abs(dx)<7)return;held.moved=true;stage.classList.add("held");wake()}
+stage.addEventListener("pointerdown",e=>{if(!e.isPrimary){if(held)drop({pointerId:held.id,timeStamp:1e12});return}if(e.button)return;held={x:e.clientX,y:e.clientY,from:pos,t:e.timeStamp,px:e.clientX,v:0,id:e.pointerId}});
+addEventListener("pointermove",e=>{if(!held||e.pointerId!==held.id||held.done)return;if(e.pointerType==="mouse"&&!e.buttons)return drop(e);const dx=e.clientX-held.x;if(!held.moved){if(Math.abs(dx)<7)return;held.moved=true;stage.classList.add("held");try{stage.setPointerCapture(e.pointerId)}catch{}wake()}
  const unit=size.narrow?size.w*.42:size.h*.55;pos=held.from-dx/unit;if(set.length<3)pos=clamp(pos,0,set.length-1);const gap=e.timeStamp-held.t;if(gap>0){held.v=mix(held.v,-(e.clientX-held.px)/unit/gap,.5);held.px=e.clientX;held.t=e.timeStamp}});
-const drop=e=>{if(!held||e.pointerId!==held.id)return;const h=held;stage.classList.remove("held");if(h.moved){h.done=true;goal=Math.round(pos);go(Math.round(pos+(e.timeStamp-h.t<90?clamp(h.v*190,-6,6):0)));requestAnimationFrame(()=>{if(held===h)held=null;wake()})}else held=null};
+function drop(e){if(!held||e.pointerId!==held.id)return;const h=held;stage.classList.remove("held");if(h.moved){h.done=true;goal=Math.round(pos);go(Math.round(pos+(e.timeStamp-h.t<90?clamp(h.v*190,-6,6):0)));requestAnimationFrame(()=>{if(held===h)held=null;wake()})}else held=null}
 addEventListener("pointerup",drop);addEventListener("pointercancel",drop);
 let roll=0;stage.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();roll+=e.deltaX;const n=Math.trunc(roll/70);if(n){roll-=n*70;go(goal+n)}},{passive:false});
 addEventListener("keydown",e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s||e.target===range||e.altKey||e.ctrlKey||e.metaKey)return;if(box.open)step(s);else if(scrollY<innerHeight*.6){e.preventDefault();go(goal+s)}});
@@ -333,32 +339,40 @@ addEventListener("keydown",e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s|
 /* one certificate, large */
 const box=$("dialog"),pic=$(".big img"),copy=$(".copy"),fullLink=$(".full");let at=null,ring=[],source=null;
 function fill(c){at=c;box.style.setProperty("--tint",c.tint);pic.style.setProperty("--r",c.ratio);pic.src=c.sharp?c.full:c.thumb;pic.alt="Certificate: "+c.title;const i=new Image;i.src=c.full;i.decode().then(()=>{if(at===c)pic.src=c.full}).catch(()=>{});
- $("#ct").textContent=c.title;$(".cap p").textContent=[c.place||c.result,c.issuer,c.date].filter(Boolean).join(", ");copy.textContent="Copy link";fullLink.href=c.full;history.replaceState(null,"",base+"#"+c.slug);box.scrollTop=0}
-function morph(from,to,change){if(!document.startViewTransition||calm.matches||!from)return change();from.style.viewTransitionName="certificate";
- const t=document.startViewTransition(()=>{from.style.viewTransitionName="";change();const b=to();if(b)b.style.viewTransitionName="certificate"});t.finished.finally(()=>{const b=to();if(b)b.style.viewTransitionName=""})}
-function enlarge(c,from){ring=set.includes(c)&&from===c.img?set:all;source=from===c.img?"stage":"list";morph(from,()=>pic,()=>{fill(c);box.showModal()})}
-function step(s){fill(ring[(ring.indexOf(at)+s+ring.length)%ring.length])}
-function shut(){const c=at;let back;
- if(source==="stage"){const k=set.indexOf(c);if(k>=0){go(k);pos=goal;place()}back=c.img}
- else{if(!c.a.offsetParent)unfold(c.section);const r=c.a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)c.a.scrollIntoView({block:"center",behavior:"instant"});back=$("img",c.a)}
- morph(pic,()=>back,()=>box.close())}
+ $("#ct").textContent=c.title;$(".cap p").textContent=[c.place||c.result,c.issuer,c.date].filter(Boolean).join(", ");copy.textContent="Copy link";fullLink.href=c.full;address(c);box.scrollTop=0}
+/* "wanted" is what should be on screen. view() opens or closes until that is true, however fast the taps come */
+let wanted=null,moving=null,busy=false,origin=null;
+async function morph(from,to,change){if(!document.startViewTransition||calm.matches||!from)return change();
+ from.style.viewTransitionName="certificate";
+ const t=moving=document.startViewTransition(()=>{from.style.viewTransitionName="";change();const b=to();if(b)b.style.viewTransitionName="certificate"});
+ t.ready.catch(()=>{});await Promise.allSettled([t.updateCallbackDone,t.finished]);for(const e of [from,to()])if(e)e.style.viewTransitionName="";moving=null}
+async function view(){if(busy){moving?.skipTransition();return}
+ busy=true;try{while(!!wanted!==box.open){
+  if(wanted){const c=wanted;await morph(origin,()=>pic,()=>{fill(c);if(!box.open)box.showModal()})}
+  else{const back=home();await morph(pic,()=>back,()=>{if(box.open)box.close()})}}}finally{busy=false}}
+function home(){const c=at; // where the certificate goes back to
+ if(source==="stage"){const k=set.indexOf(c);if(k>=0){go(k);pos=goal;place()}return c.img}
+ if(!c.a.offsetParent)unfold(c.section);const r=c.a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)c.a.scrollIntoView({block:"center",behavior:"instant"});return $("img",c.a)}
+function enlarge(c,from){if(wanted)return;wanted=c;origin=from;source=from===c.img?"stage":"list";ring=source==="stage"?set:all;view()}
+function step(s){if(!wanted||!box.open)return;fill(ring[(ring.indexOf(at)+s+ring.length)%ring.length]);wanted=at}
+function shut(){wanted=null;view()}
 for(const c of all)c.a.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();enlarge(c,$("img",c.a))});
 $(".prev").onclick=()=>step(-1);$(".next").onclick=()=>step(1);$(".x").onclick=shut;
-box.addEventListener("cancel",e=>{e.preventDefault();shut()});box.addEventListener("click",e=>{if(e.target===box||e.target.matches(".view,.big"))shut()});
-box.addEventListener("close",()=>{(source==="stage"?name:at.a).focus({preventScroll:true})});
+box.addEventListener("cancel",e=>{e.preventDefault();shut()});box.addEventListener("click",e=>{if(!moving&&(e.target===box||e.target.matches(".view,.big")))shut()});
+box.addEventListener("close",()=>{if(!busy)wanted=null;if(!box.open&&!wanted)(source==="stage"?name:at.a).focus({preventScroll:true})});
 let sx=null,sy=0;box.addEventListener("touchstart",e=>{const p=e.touches;sx=p.length===1&&(visualViewport?.scale??1)<1.05?p[0].clientX:null;sy=p[0].clientY},{passive:true});
 box.addEventListener("touchend",e=>{if(sx===null)return;const p=e.changedTouches[0],dx=p.clientX-sx,dy=p.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))step(dx<0?1:-1)},{passive:true});
-copy.onclick=async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);copy.textContent="Link copied"}catch{prompt("Copy this link",u)}};
+copy.onclick=async()=>{const u=link(at);try{await navigator.clipboard.writeText(u);copy.textContent="Link copied"}catch{prompt("Copy this link",u)}};
 
 /* on a phone, long sections start with six */
 function unfold(s){s.classList.remove("short");$(".more",s)?.remove()}
 if(small.matches)for(const s of $$("section")){const n=s.querySelectorAll("li").length;if(n<9)continue;const b=document.createElement("button");b.className="more";b.textContent="Show all "+n;s.classList.add("short");s.append(b);b.onclick=()=>{unfold(s);$("li:nth-child(7) a",s).focus({preventScroll:true})}}
 
-const fromHash=()=>byDate.findIndex(c=>c.slug===decodeURIComponent(location.hash.slice(1)));
-const start=fromHash();choose(byDate,every,Math.max(0,start));measure();
+const fromHash=()=>byDate.findIndex(c=>"#"+c.slug===location.hash);
+const start=fromHash();choose(byDate,every,Math.max(0,start),true);measure();
 if(start>=0){history.scrollRestoration="manual";scrollTo({top:0,behavior:"instant"});addEventListener("load",()=>scrollTo({top:0,behavior:"instant"}),{once:true})}
 addEventListener("hashchange",()=>{const i=fromHash();if(i<0)return;if(box.open)box.close();choose(byDate,every,i);scrollTo({top:0})});
-new ResizeObserver(measure).observe(stage);
+let sizing=0;new ResizeObserver(()=>{cancelAnimationFrame(sizing);sizing=requestAnimationFrame(measure)}).observe(stage);document.fonts?.ready.then(()=>{fitted=0;measure()});
 </script>
 </body>
 </html>
