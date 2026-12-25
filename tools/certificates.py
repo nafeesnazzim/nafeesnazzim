@@ -9,7 +9,7 @@
 Needs: pip install opencv-python-headless numpy pikepdf, and tesseract for "pdf".
 Run from the repository root. Examples are in tools/README.md.
 """
-import argparse, html, math, os, re, subprocess, sys, tempfile
+import argparse, html, os, re, subprocess, sys, tempfile
 import cv2
 import numpy as np
 
@@ -99,14 +99,24 @@ def pdf(a):
 
 # ---------- add ----------
 def seal(place):
-    pts = " ".join(f"{50 + r * math.cos(t):.1f},{50 + r * math.sin(t):.1f}" for i in range(48)
-                   for r, t in [((49 if i % 2 == 0 else 42.5), i * math.pi / 24)])
-    return (f'<span class="seal"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="{pts}"/></svg>'
-            f'<span>{place}<span class="vh"> place</span></span></span>')
+    return f'<span class="seal p{place[0]}">{place}<span class="vh"> place</span></span>'
+
+
+def hang(li, lead):
+    """The newest technical certificate hangs large under the picture light. All others are plain entries."""
+    slug = slug_of(li)
+    li = re.sub(r'<li class="(?:lead|cert)"', f'<li class="{"lead" if lead else "cert"}"', li, count=1)
+    li = re.sub(r'loading="\w+"', f'loading="{"eager" if lead else "lazy"}"', li.replace('<span class="glow"></span>', ""))
+    li = re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", li)
+    if lead:
+        li = li.replace('<span class="frame">', '<span class="glow"></span><span class="frame">', 1)
+        li = li.replace(f'src="thumbs/{slug}.webp"', f'src="thumbs/{slug}.webp" srcset="thumbs/{slug}.webp 800w, '
+                        f'images/{slug}.webp 1400w" sizes="(min-width:64rem) 50vw, 94vw"', 1)
+    return li
 
 
 def entries(block):
-    return re.findall(r'<li class="(?:lead|cert)">.*?</li>', block, re.S)
+    return re.findall(r'<li class="(?:lead|cert)"[^>]*>.*?</li>', block, re.S)
 
 
 def slug_of(li):
@@ -136,20 +146,20 @@ def add(a):
         x0, y0, x1, y1 = (int(v) for v in box.split(","))
         img[y0:y1, x0:x1] = np.median(img[max(0, y0 - 12):y0, x0:x1].reshape(-1, 3), 0)
     h, w = img.shape[:2]
-    for folder, side, q in (("images", 1400, 80), ("thumbs", 900 if a.section == "cyber" else 460, 76)):
+    for folder, side, q in (("images", 1400, 80), ("thumbs", 800, 80)):
         k = min(1, side / max(h, w))
         small = cv2.resize(img, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA)
         cv2.imwrite(f"{SITE}/{folder}/{a.slug}.webp", small, [cv2.IMWRITE_WEBP_QUALITY, q])
     e = html.escape
-    li = (f'<li class="cert"><a href="images/{a.slug}.webp" id="{a.slug}" data-cert>\n'
-          f'<span class="pic"><img src="thumbs/{a.slug}.webp" width="{small.shape[1]}" height="{small.shape[0]}" alt="" loading="lazy"></span>\n'
+    th, tw = small.shape[:2]
+    li = (f'<li class="cert" style="--r:{tw / th:.4f}"><a href="images/{a.slug}.webp" id="{a.slug}" data-cert>'
+          f'<span class="frame"><img src="thumbs/{a.slug}.webp" width="{tw}" height="{th}" alt="" loading="lazy">'
+          + (seal(a.place) if a.place else "") + "</span>\n"
           f'<span class="txt"><span class="t">{e(a.title)}</span><span class="o">{e(a.issuer)}</span><span class="d">{e(a.date)}</span>'
-          + (f'<span class="r">{e(a.result)}</span>' if a.result else "") + "</span>" + (seal(a.place) if a.place else "") + "</a></li>")
+          + (f'<span class="r">{e(a.result)}</span>' if a.result else "") + "</span></a></li>")
     old = re.search(rf'<section id="{a.section}".*?</section>', page, re.S).group(0)
     items = sorted(entries(old) + [li], key=lambda x: order_key(slug_of(x)), reverse=True)
-    if a.section == "cyber":  # the newest technical certificate is the large one
-        items = [re.sub(r'class="(?:lead|cert)"', f'class="{"lead" if i == 0 else "cert"}"', x, count=1) for i, x in enumerate(items)]
-        items = [re.sub(r'loading="\w+"', f'loading="{"eager" if i == 0 else "lazy"}"', x) for i, x in enumerate(items)]
+    items = [hang(x, a.section == "cyber" and i == 0) for i, x in enumerate(items)]
     new = re.sub(r"<ul>.*?</ul>", lambda _: "<ul>\n" + "\n".join(items) + "\n</ul>", old, count=1, flags=re.S)
     page, total = refresh_totals(page.replace(old, new))
     open(path, "w", encoding="utf-8").write(page)
@@ -202,7 +212,7 @@ c = sub.add_parser("add"); c.set_defaults(run=add)
 c.add_argument("image")
 for name in ("section", "slug", "title", "issuer", "date"):
     c.add_argument("--" + name, required=True, **({"choices": SECTIONS} if name == "section" else {}))
-c.add_argument("--result", default=""); c.add_argument("--place", default="", help="1st, 2nd or 3rd, shown as a red seal")
+c.add_argument("--result", default=""); c.add_argument("--place", default="", choices=["", "1st", "2nd", "3rd"], help="shown as a gold, silver or bronze seal")
 c.add_argument("--cover", action="append", default=[], metavar="X0,Y0,X1,Y1", help="cover a private number on the web copy")
 c = sub.add_parser("check"); c.set_defaults(run=check)
 
