@@ -20,8 +20,8 @@ python3 tools/certificates.py check
 ```
 
 - **Sections:** `cyber`, `university`, `academic`, `languages`, `islamic`, `activities`
-- **Order:** newest first, from the date at the start of the slug. The newest `cyber` entry hangs large, under the picture light.
-- **`--place 1st`**, `2nd` or `3rd` adds a gold, silver or bronze seal. **`--colour`** suits certificates with a full-colour background. **`--turn cw`** or **`ccw`** makes a sideways page upright.
+- **Order:** newest first, from the date at the start of the slug. The spotlight opens on the newest certificate of all.
+- **`--place 1st`**, `2nd` or `3rd` marks the place in gold, silver or bronze. **`--colour`** suits certificates with a full-colour background. **`--turn cw`** or **`ccw`** makes a sideways page upright.
 - **`--cover x0,y0,x1,y1`** hides a private number, such as a student reference, on the web copy.
 - **Never add** identity documents, medical records, exam results, transcripts or marks sheets. This repository is public.
 

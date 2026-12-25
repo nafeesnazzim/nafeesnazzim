@@ -98,25 +98,16 @@ def pdf(a):
 
 
 # ---------- add ----------
-def seal(place):
-    return f'<span class="seal p{place[0]}">{place}<span class="vh"> place</span></span>'
-
-
-def hang(li, lead):
-    """The newest technical certificate hangs large under the picture light. All others are plain entries."""
-    slug = slug_of(li)
-    li = re.sub(r'<li class="(?:lead|cert)"', f'<li class="{"lead" if lead else "cert"}"', li, count=1)
-    li = re.sub(r'loading="\w+"', f'loading="{"eager" if lead else "lazy"}"', li.replace('<span class="glow"></span>', ""))
-    li = re.sub(r' srcset="[^"]*" sizes="[^"]*"', "", li)
-    if lead:
-        li = li.replace('<span class="frame">', '<span class="glow"></span><span class="frame">', 1)
-        li = li.replace(f'src="thumbs/{slug}.webp"', f'src="thumbs/{slug}.webp" srcset="thumbs/{slug}.webp 800w, '
-                        f'images/{slug}.webp 1400w" sizes="(min-width:64rem) 50vw, 94vw"', 1)
-    return li
+def tint(img):
+    """The certificate's strongest colour, used for the light around it in the spotlight."""
+    small = cv2.resize(img, (48, 48), interpolation=cv2.INTER_AREA).reshape(-1, 3).astype(np.float32)
+    weight = (small.max(1) - small.min(1)) ** 1.5 + 1e-3
+    b, g, r = (small * weight[:, None]).sum(0) / weight.sum()
+    return f"#{int(r):02x}{int(g):02x}{int(b):02x}"
 
 
 def entries(block):
-    return re.findall(r'<li class="(?:lead|cert)"[^>]*>.*?</li>', block, re.S)
+    return re.findall(r'<li class="cert"[^>]*>.*?</li>', block, re.S)
 
 
 def slug_of(li):
@@ -124,12 +115,8 @@ def slug_of(li):
 
 
 def refresh_totals(page):
-    total = 0
-    for s in SECTIONS:
-        n = len(entries(re.search(rf'<section id="{s}".*?</section>', page, re.S).group(0)))
-        page = re.sub(rf'(<a href="#{s}">[^<]*</a> <span>)\d+', rf"\g<1>{n}", page)
-        total += n
-    return re.sub(r"\b\d+ certificates, from", f"{total} certificates, from", page), total
+    total = len(entries(page))
+    return re.sub(r"\b\d+ certificates\b", f"{total} certificates", page), total
 
 
 def add(a):
@@ -152,20 +139,19 @@ def add(a):
         cv2.imwrite(f"{SITE}/{folder}/{a.slug}.webp", small, [cv2.IMWRITE_WEBP_QUALITY, q])
     e = html.escape
     th, tw = small.shape[:2]
-    li = (f'<li class="cert" style="--r:{tw / th:.4f}"><a href="images/{a.slug}.webp" id="{a.slug}" data-cert>'
-          f'<span class="frame"><img src="thumbs/{a.slug}.webp" width="{tw}" height="{th}" alt="" loading="lazy">'
-          + (seal(a.place) if a.place else "") + "</span>\n"
+    li = (f'<li class="cert" style="--r:{tw / th:.4f};--c:{tint(small)}"><a href="images/{a.slug}.webp" id="{a.slug}" data-cert>'
+          f'<img src="thumbs/{a.slug}.webp" width="{tw}" height="{th}" alt="" loading="lazy">\n'
           f'<span class="txt"><span class="t">{e(a.title)}</span><span class="o">{e(a.issuer)}</span><span class="d">{e(a.date)}</span>'
-          + (f'<span class="r">{e(a.result)}</span>' if a.result else "") + "</span></a></li>")
+          + (f'<span class="r">{e(a.result)}</span>' if a.result else "")
+          + (f'<span class="seal p{a.place[0]}">{a.place} place</span>' if a.place else "") + "</span></a></li>")
     old = re.search(rf'<section id="{a.section}".*?</section>', page, re.S).group(0)
     items = sorted(entries(old) + [li], key=lambda x: order_key(slug_of(x)), reverse=True)
-    items = [hang(x, a.section == "cyber" and i == 0) for i, x in enumerate(items)]
     new = re.sub(r"<ul>.*?</ul>", lambda _: "<ul>\n" + "\n".join(items) + "\n</ul>", old, count=1, flags=re.S)
     page, total = refresh_totals(page.replace(old, new))
     open(path, "w", encoding="utf-8").write(page)
 
     # the plain list that GitHub shows
-    title = html.unescape(re.search(r"<h2>(.*?)</h2>", new).group(1))
+    title = html.unescape(re.search(r"<h3>(.*?)</h3>", new).group(1))
     listing = open(f"{SITE}/README.md", encoding="utf-8").read()
     part = re.search(rf"## {re.escape(title)}\n\n.*?(?=\n\n|\Z)", listing, re.S).group(0)
     head, rows = part.split("| --- | --- | --- | --- |\n")
@@ -212,7 +198,7 @@ c = sub.add_parser("add"); c.set_defaults(run=add)
 c.add_argument("image")
 for name in ("section", "slug", "title", "issuer", "date"):
     c.add_argument("--" + name, required=True, **({"choices": SECTIONS} if name == "section" else {}))
-c.add_argument("--result", default=""); c.add_argument("--place", default="", choices=["", "1st", "2nd", "3rd"], help="shown as a gold, silver or bronze seal")
+c.add_argument("--result", default=""); c.add_argument("--place", default="", choices=["", "1st", "2nd", "3rd"], help="shown in gold, silver or bronze")
 c.add_argument("--cover", action="append", default=[], metavar="X0,Y0,X1,Y1", help="cover a private number on the web copy")
 c = sub.add_parser("check"); c.set_defaults(run=check)
 
