@@ -89,7 +89,7 @@ Certificates I have earned, with cyber security and technology first. Within eac
 | [National creative skills competition](images/2011-07-05-lakvidu-creativity-award.webp) | Lakvidu Publishers | 5 July 2011 | Winner |
 | [Social Service Certificate of Merit](images/2011-helpage-social-service.webp) | HelpAge Sri Lanka | 2011 | For raising funds for older people in need |
 | [Art competition, Munchee Schools Cricket Sixes](images/2011-munchee-cricket-sixes-art.webp) | Old Wesleyites Sports Club and Ceylon Biscuits Limited | 2011 | Took part |
-| [Children’s Art Competition](images/janashakthi-art-competition.webp) | Janashakthi Insurance PLC | Undated | Took part |
-| [Montessori education](images/marian-montessori-completion.webp) | Marian Montessori | Undated | Completed |
+| [Children’s Art Competition](images/janashakthi-art-competition.webp) | Janashakthi Insurance PLC | 2011 | Took part |
+| [Montessori education](images/marian-montessori-completion.webp) | Marian Montessori | 10 December, no year given | Completed |
 
 Some certificates spell my name differently, such as Nafeez, Nazeem or Mohammed Tuwan Nafees. These are cleaned-up scans of the paper originals, which I keep. Where glare hid part of a printed border or logo, that part was restored.
