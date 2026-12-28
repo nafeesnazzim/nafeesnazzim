@@ -283,7 +283,7 @@ const all=$$("[data-cert]").map((a,n)=>{
  const g=c=>$(c,a)?.textContent||"",li=a.closest("li"),slug=a.id,date=g(".d"),seal=$(".seal",a);
  const m=slug.match(/^(\d{4})(?:-(\d\d)(?!\d))?(?:-(\d\d)(?!\d))?/),y=m?m[1]:(date.match(/\b20\d\d\b/)||[""])[0];
  a.removeAttribute("id"); // the address opens the spotlight, not this place in the list
- return {a,n,slug,year:y,key:(+y||0)*1e4+(m?+(m[2]||0)*100+ +(m[3]||0):0),title:g(".t"),issuer:g(".o"),date,result:g(".r"),place:seal?.textContent||"",medal:seal?.classList[1]||"",ratio:+li.style.getPropertyValue("--r"),tint:li.style.getPropertyValue("--c"),section:a.closest("section"),thumb:$("img",a).getAttribute("src"),full:a.getAttribute("href")}});
+ return {a,n,slug,year:y,key:(+y||0)*1e4+(m?+(m[2]||0)*100+ +(m[3]||0):0),title:g(".t"),issuer:g(".o"),date,result:g(".r"),place:seal?.textContent||"",medal:seal?.classList[1]||"",ratio:+li.style.getPropertyValue("--r"),tint:li.style.getPropertyValue("--c"),section:a.closest("section"),thumb:$("img",a).getAttribute("src"),full:a.getAttribute("href"),scan:a.getAttribute("href").replace(/^images\/(.+)\.webp$/,"full/$1.jpg")}});
 const oldest=Math.min(...all.map(c=>c.key).filter(Boolean));for(const c of all)c.key||=oldest+.5; // undated ones sit just before the oldest
 const byDate=[...all].sort((p,q)=>q.key-p.key||p.n-q.n);
 
@@ -345,7 +345,7 @@ addEventListener("keydown",e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(!s|
 /* one certificate, large */
 const box=$("dialog"),pic=$(".big img"),copy=$(".copy"),fullLink=$(".full");let at=null,ring=[],source=null;
 function fill(c){at=c;box.style.setProperty("--tint",c.tint);pic.style.setProperty("--r",c.ratio);pic.src=c.sharp?c.full:c.thumb;pic.alt="Certificate: "+c.title;const i=new Image;i.src=c.full;i.decode().then(()=>{if(at===c)pic.src=c.full}).catch(()=>{});
- $("#ct").textContent=c.title;$(".cap p").textContent=[c.place||c.result,c.issuer,c.date].filter(Boolean).join(", ");copy.textContent="Copy link";fullLink.href=c.full;address(c);box.scrollTop=0}
+ $("#ct").textContent=c.title;$(".cap p").textContent=[c.place||c.result,c.issuer,c.date].filter(Boolean).join(", ");copy.textContent="Copy link";fullLink.href=c.scan;address(c);box.scrollTop=0}
 /* "wanted" is what should be on screen. view() opens or closes until that is true, however fast the taps come */
 let wanted=null,moving=null,busy=false,origin=null;
 async function morph(from,to,change){if(!document.startViewTransition||calm.matches||!from)return change();
