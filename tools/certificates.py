@@ -3,7 +3,7 @@
 
   clean  photo of a paper certificate -> flat, evenly lit A4 page (PNG)
   pdf    one or more pages            -> searchable PDF for the records
-  add    page image + its details     -> web copies, page entry, list and totals
+  add    page image + its details     -> full-size copy, web copies, page entry, list and totals
   check  confirm that every entry, picture and total agrees
 
 Needs: pip install opencv-python-headless numpy pikepdf, and tesseract for "pdf".
@@ -133,6 +133,8 @@ def add(a):
         x0, y0, x1, y1 = (int(v) for v in box.split(","))
         img[y0:y1, x0:x1] = np.median(img[max(0, y0 - 12):y0, x0:x1].reshape(-1, 3), 0)
     h, w = img.shape[:2]
+    os.makedirs(f"{SITE}/full", exist_ok=True)
+    cv2.imwrite(f"{SITE}/full/{a.slug}.jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 95])  # every pixel of the page
     for folder, side, q in (("images", 1400, 80), ("thumbs", 800, 80)):
         k = min(1, side / max(h, w))
         small = cv2.resize(img, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA)
@@ -156,8 +158,8 @@ def add(a):
     part = re.search(rf"## {re.escape(title)}\n\n.*?(?=\n\n|\Z)", listing, re.S).group(0)
     head, rows = part.split("| --- | --- | --- | --- |\n")
     result = ", ".join(x for x in ((f"{a.place} place" if a.place else ""), a.result) if x) or "Awarded"
-    rows = rows.split("\n") + [f"| [{a.title}](images/{a.slug}.webp) | {a.issuer} | {a.date} | {result} |"]
-    rows.sort(key=lambda r: order_key(re.search(r"\(images/(.+?)\.webp\)", r).group(1)), reverse=True)
+    rows = rows.split("\n") + [f"| [{a.title}](full/{a.slug}.jpg) | {a.issuer} | {a.date} | {result} |"]
+    rows.sort(key=lambda r: order_key(re.search(r"\(full/(.+?)\.jpg\)", r).group(1)), reverse=True)
     listing = listing.replace(part, head + "| --- | --- | --- | --- |\n" + "\n".join(rows))
     open(f"{SITE}/README.md", "w", encoding="utf-8").write(listing)
     print(f"Added. The page now has {total} certificates.")
@@ -170,14 +172,14 @@ def check(_):
     page = open(f"{SITE}/index.html", encoding="utf-8").read()
     listing = open(f"{SITE}/README.md", encoding="utf-8").read()
     slugs = [slug_of(x) for x in entries(page)]
-    on_disk = {f: {n[:-5] for n in os.listdir(f"{SITE}/{f}")} for f in ("images", "thumbs")}
+    on_disk = {f: {os.path.splitext(n)[0] for n in os.listdir(f"{SITE}/{f}")} for f in ("full", "images", "thumbs")}
     problems = []
     if len(slugs) != len(set(slugs)):
         problems.append("an entry appears twice")
     for f, names in on_disk.items():
         if names != set(slugs):
             problems.append(f"{f}: {sorted(names ^ set(slugs))}")
-    if set(re.findall(r"\(images/(.+?)\.webp\)", listing)) != set(slugs):
+    if set(re.findall(r"\(full/(.+?)\.jpg\)", listing)) != set(slugs):
         problems.append("the README list does not match the page")
     if refresh_totals(page)[0] != page:
         problems.append("the totals on the page are out of date")
@@ -199,7 +201,7 @@ c.add_argument("image")
 for name in ("section", "slug", "title", "issuer", "date"):
     c.add_argument("--" + name, required=True, **({"choices": SECTIONS} if name == "section" else {}))
 c.add_argument("--result", default=""); c.add_argument("--place", default="", choices=["", "1st", "2nd", "3rd"], help="shown in gold, silver or bronze")
-c.add_argument("--cover", action="append", default=[], metavar="X0,Y0,X1,Y1", help="cover a private number on the web copy")
+c.add_argument("--cover", action="append", default=[], metavar="X0,Y0,X1,Y1", help="cover a private number on every copy")
 c = sub.add_parser("check"); c.set_defaults(run=check)
 
 if __name__ == "__main__":
